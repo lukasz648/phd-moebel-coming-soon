@@ -59,6 +59,30 @@ a { color: inherit; }
 }
 .snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
+/* Weihnachtsschlitten: fliegt ab und zu über den Himmel (nur mit Animationen) */
+.sleigh { display: none; position: absolute; left: 0; top: 13%; width: clamp(190px, 24vw, 340px); z-index: 1; pointer-events: none; }
+.sleigh img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .sleigh { display: block; transform: translateX(-110%); animation: sleigh-fly 30s linear 1.5s infinite; }
+  .sleigh img { animation: sleigh-bob 1.6s ease-in-out infinite alternate; }
+}
+@keyframes sleigh-fly {
+  0%   { transform: translate(-110%, 40px) rotate(-4deg); }
+  45%  { transform: translate(calc(100vw + 10%), -30px) rotate(-7deg); }
+  100% { transform: translate(calc(100vw + 10%), -30px) rotate(-7deg); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  /* Desktop: erscheint rechts neben der Überschrift, damit kein Text verdeckt wird */
+  .sleigh { top: 22%; animation-name: sleigh-fly-wide; }
+}
+@keyframes sleigh-fly-wide {
+  0%   { transform: translate(52vw, 70px) rotate(-5deg) scale(.6); opacity: 0; }
+  6%   { opacity: 1; }
+  40%  { transform: translate(calc(100vw + 10%), -60px) rotate(-8deg) scale(1); opacity: 1; }
+  100% { transform: translate(calc(100vw + 10%), -60px) rotate(-8deg) scale(1); opacity: 1; }
+}
+@keyframes sleigh-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
 .topbar { position: relative; z-index: 2; padding: 22px 0; }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topbar .wordmark { font-size: 26px; color: var(--cream); }
